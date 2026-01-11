@@ -9,8 +9,7 @@ from backend.modules.building.service import BuildingService
 router = APIRouter()
 
 def get_service():
-    from backend.modules.
-building_service = BuildingService()
+    return BuildingService()
 
 @router.post("/", response_model=BuildingResponse, status_code=status.HTTP_201_CREATED)
 async def create_building(building_data: BuildingCreate, user: UserResponse = Depends(get_current_user)):
@@ -18,7 +17,7 @@ async def create_building(building_data: BuildingCreate, user: UserResponse = De
     Create a new building with land validation.
     """
     try:
-        return building_service.create_building(building_data, user.id)
+        return get_service().create_building(building_data, user.id)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
@@ -27,14 +26,14 @@ async def list_buildings(project_id: Optional[str] = None, skip: int = 0, limit:
     """
     List all buildings, optionally filtered by project.
     """
-    return building_service.list_buildings(project_id, skip, limit)
+    return get_service().list_buildings(project_id, skip, limit)
 
 @router.get("/{building_id}", response_model=BuildingResponse)
 async def get_building(building_id: str, user: UserResponse = Depends(get_current_user)):
     """
     Get specific building by ID.
     """
-    building = building_service.get_building(building_id)
+    building = get_service().get_building(building_id)
     if not building:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Building not found")
     return building
@@ -44,7 +43,7 @@ async def update_building(building_id: str, update_data: BuildingUpdate, user: U
     """
     Update building.
     """
-    building = building_service.update_building(building_id, update_data)
+    building = get_service().update_building(building_id, update_data)
     if not building:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Building not found")
     return building
@@ -55,7 +54,7 @@ async def delete_building(building_id: str, user: UserResponse = Depends(get_cur
     Delete building (only if no galas exist).
     """
     try:
-        success = building_service.delete_building(building_id)
+        success = get_service().delete_building(building_id)
         if not success:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Building not found")
         return None

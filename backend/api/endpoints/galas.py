@@ -9,8 +9,7 @@ from backend.modules.gala.service import GalaService
 router = APIRouter()
 
 def get_service():
-    from backend.modules.
-gala_service = GalaService()
+    return GalaService()
 
 @router.post("/", response_model=GalaResponse, status_code=status.HTTP_201_CREATED)
 async def create_gala(gala_data: GalaCreate, user: UserResponse = Depends(get_current_user)):
@@ -18,7 +17,7 @@ async def create_gala(gala_data: GalaCreate, user: UserResponse = Depends(get_cu
     Create a new gala/unit.
     """
     try:
-        return gala_service.create_gala(gala_data, user.id)
+        return get_service().create_gala(gala_data, user.id)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
@@ -27,14 +26,14 @@ async def list_galas(building_id: Optional[str] = None, owner_type: Optional[str
     """
     List all galas with optional filters.
     """
-    return gala_service.list_galas(building_id, owner_type, skip, limit)
+    return get_service().list_galas(building_id, owner_type, skip, limit)
 
 @router.get("/{gala_id}", response_model=GalaResponse)
 async def get_gala(gala_id: str, user: UserResponse = Depends(get_current_user)):
     """
     Get specific gala by ID.
     """
-    gala = gala_service.get_gala(gala_id)
+    gala = get_service().get_gala(gala_id)
     if not gala:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Gala not found")
     return gala
@@ -44,7 +43,7 @@ async def update_gala(gala_id: str, update_data: GalaUpdate, user: UserResponse 
     """
     Update gala.
     """
-    gala = gala_service.update_gala(gala_id, update_data)
+    gala = get_service().update_gala(gala_id, update_data)
     if not gala:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Gala not found")
     return gala
@@ -54,7 +53,7 @@ async def delete_gala(gala_id: str, user: UserResponse = Depends(get_current_use
     """
     Delete gala.
     """
-    success = gala_service.delete_gala(gala_id)
+    success = get_service().delete_gala(gala_id)
     if not success:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Gala not found")
     return None
@@ -64,4 +63,4 @@ async def get_galas_by_owner(agreement_id: str, user: UserResponse = Depends(get
     """
     Get all galas assigned to an owner.
     """
-    return gala_service.get_galas_by_owner(agreement_id)
+    return get_service().get_galas_by_owner(agreement_id)

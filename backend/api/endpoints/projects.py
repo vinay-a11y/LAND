@@ -9,29 +9,28 @@ from backend.modules.project.service import ProjectService
 router = APIRouter()
 
 def get_service():
-    from backend.modules.
-project_service = ProjectService()
+    return ProjectService()
 
 @router.post("/", response_model=ProjectResponse, status_code=status.HTTP_201_CREATED)
 async def create_project(project_data: ProjectCreate, user: UserResponse = Depends(get_current_user)):
     """
     Create a new project.
     """
-    return project_service.create_project(project_data, user.id)
+    return get_service().create_project(project_data, user.id)
 
 @router.get("/", response_model=List[ProjectResponse])
 async def list_projects(skip: int = 0, limit: int = 100, user: UserResponse = Depends(get_current_user)):
     """
     List all projects for the current user.
     """
-    return project_service.list_projects(user.id, skip, limit)
+    return get_service().list_projects(user.id, skip, limit)
 
 @router.get("/{project_id}", response_model=ProjectResponse)
 async def get_project(project_id: str, user: UserResponse = Depends(get_current_user)):
     """
     Get specific project by ID.
     """
-    project = project_service.get_project(project_id)
+    project = get_service().get_project(project_id)
     if not project:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
     return project
@@ -41,7 +40,7 @@ async def update_project(project_id: str, update_data: ProjectUpdate, user: User
     """
     Update project.
     """
-    project = project_service.update_project(project_id, update_data)
+    project = get_service().update_project(project_id, update_data)
     if not project:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
     return project
@@ -51,7 +50,7 @@ async def delete_project(project_id: str, user: UserResponse = Depends(get_curre
     """
     Delete project.
     """
-    success = project_service.delete_project(project_id)
+    success = get_service().delete_project(project_id)
     if not success:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
     return None
@@ -61,7 +60,7 @@ async def add_agreement_to_project(project_id: str, agreement_id: str, user: Use
     """
     Add an agreement to a project.
     """
-    project = project_service.add_agreement_to_project(project_id, agreement_id)
+    project = get_service().add_agreement_to_project(project_id, agreement_id)
     if not project:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
     return project

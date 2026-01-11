@@ -9,8 +9,7 @@ from backend.modules.agreement.service import AgreementService
 router = APIRouter()
 
 def get_service():
-    from backend.modules.
-agreement_service = AgreementService()
+    return AgreementService()
 
 @router.post("/", response_model=AgreementResponse, status_code=status.HTTP_201_CREATED)
 async def create_agreement(agreement_data: AgreementCreate, user: UserResponse = Depends(get_current_user)):
@@ -18,7 +17,7 @@ async def create_agreement(agreement_data: AgreementCreate, user: UserResponse =
     Create a new agreement with all calculations.
     """
     try:
-        return agreement_service.create_agreement(agreement_data, user.id)
+        return get_service().create_agreement(agreement_data, user.id)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
@@ -27,14 +26,14 @@ async def list_agreements(skip: int = 0, limit: int = 100, user: UserResponse = 
     """
     List all agreements for the current user.
     """
-    return agreement_service.list_agreements(user.id, skip, limit)
+    return get_service().list_agreements(user.id, skip, limit)
 
 @router.get("/{agreement_id}", response_model=AgreementResponse)
 async def get_agreement(agreement_id: str, user: UserResponse = Depends(get_current_user)):
     """
     Get specific agreement by ID.
     """
-    agreement = agreement_service.get_agreement(agreement_id)
+    agreement = get_service().get_agreement(agreement_id)
     if not agreement:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agreement not found")
     return agreement
@@ -44,7 +43,7 @@ async def update_agreement(agreement_id: str, update_data: AgreementUpdate, user
     """
     Update agreement and recalculate derived fields.
     """
-    agreement = agreement_service.update_agreement(agreement_id, update_data)
+    agreement = get_service().update_agreement(agreement_id, update_data)
     if not agreement:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agreement not found")
     return agreement
@@ -54,7 +53,7 @@ async def delete_agreement(agreement_id: str, user: UserResponse = Depends(get_c
     """
     Delete agreement.
     """
-    success = agreement_service.delete_agreement(agreement_id)
+    success = get_service().delete_agreement(agreement_id)
     if not success:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agreement not found")
     return None
@@ -64,4 +63,4 @@ async def get_agreements_by_survey(survey_no: str, user: UserResponse = Depends(
     """
     Get all agreements for a specific survey number.
     """
-    return agreement_service.get_agreements_by_survey(survey_no)
+    return get_service().get_agreements_by_survey(survey_no)
