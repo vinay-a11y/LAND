@@ -5,7 +5,10 @@ from backend.core.security import decode_access_token
 from backend.modules.auth.service import AuthService
 
 security = HTTPBearer()
-auth_service = AuthService()
+
+def get_auth_service():
+    """Get auth service instance."""
+    return AuthService()
 
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Security(security)):
     """
@@ -28,6 +31,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Security(
             detail="Invalid token payload"
         )
     
+    auth_service = get_auth_service()
     user = auth_service.get_user_by_id(user_id)
     if not user:
         raise HTTPException(
