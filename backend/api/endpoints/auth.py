@@ -6,7 +6,9 @@ from backend.core.security import create_access_token
 from backend.api.deps import get_current_user
 
 router = APIRouter()
-auth_service = AuthService()
+
+def get_service():
+    return AuthService()
 
 @router.post("/register", response_model=Token, status_code=status.HTTP_201_CREATED)
 async def register(user_data: UserCreate):
@@ -14,6 +16,7 @@ async def register(user_data: UserCreate):
     Register a new user.
     """
     try:
+        auth_service = get_service()
         user = auth_service.create_user(user_data)
         access_token = create_access_token(data={"sub": user.id, "role": user.role})
         return Token(access_token=access_token, user=user)
@@ -25,6 +28,7 @@ async def login(credentials: UserLogin):
     """
     Login with email and password.
     """
+    auth_service = get_service()
     user_doc = auth_service.authenticate_user(credentials.email, credentials.password)
     if not user_doc:
         raise HTTPException(
