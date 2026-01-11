@@ -7,6 +7,9 @@ from backend.modules.agreement.models import AgreementCreate, AgreementUpdate, A
 from backend.modules.agreement.service import AgreementService
 
 router = APIRouter()
+
+def get_service():
+    from backend.modules.
 agreement_service = AgreementService()
 
 @router.post("/", response_model=AgreementResponse, status_code=status.HTTP_201_CREATED)

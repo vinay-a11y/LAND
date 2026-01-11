@@ -6,6 +6,9 @@ from backend.modules.auth.models import UserResponse
 from backend.modules.dashboard.service import DashboardService
 
 router = APIRouter()
+
+def get_service():
+    from backend.modules.
 dashboard_service = DashboardService()
 
 @router.get("/builder", response_model=Dict)

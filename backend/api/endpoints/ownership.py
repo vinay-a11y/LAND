@@ -7,6 +7,9 @@ from backend.modules.auth.models import UserResponse
 from backend.modules.ownership.service import OwnershipService
 
 router = APIRouter()
+
+def get_service():
+    from backend.modules.
 ownership_service = OwnershipService()
 
 class AllocateGalasRequest(BaseModel):

@@ -7,6 +7,9 @@ from backend.modules.project.models import ProjectCreate, ProjectUpdate, Project
 from backend.modules.project.service import ProjectService
 
 router = APIRouter()
+
+def get_service():
+    from backend.modules.
 project_service = ProjectService()
 
 @router.post("/", response_model=ProjectResponse, status_code=status.HTTP_201_CREATED)

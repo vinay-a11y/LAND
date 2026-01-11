@@ -7,6 +7,9 @@ from backend.modules.building.models import BuildingCreate, BuildingUpdate, Buil
 from backend.modules.building.service import BuildingService
 
 router = APIRouter()
+
+def get_service():
+    from backend.modules.
 building_service = BuildingService()
 
 @router.post("/", response_model=BuildingResponse, status_code=status.HTTP_201_CREATED)

@@ -7,6 +7,9 @@ from backend.modules.gala.models import GalaCreate, GalaUpdate, GalaResponse
 from backend.modules.gala.service import GalaService
 
 router = APIRouter()
+
+def get_service():
+    from backend.modules.
 gala_service = GalaService()
 
 @router.post("/", response_model=GalaResponse, status_code=status.HTTP_201_CREATED)
