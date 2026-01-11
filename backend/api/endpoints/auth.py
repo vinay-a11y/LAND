@@ -1,8 +1,9 @@
 """Authentication endpoints."""
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from backend.modules.auth.models import UserCreate, UserLogin, Token, UserResponse
 from backend.modules.auth.service import AuthService
 from backend.core.security import create_access_token
+from backend.api.deps import get_current_user
 
 router = APIRouter()
 auth_service = AuthService()
@@ -48,7 +49,3 @@ async def get_current_user_info(user: UserResponse = Depends(get_current_user)):
     Get current user information.
     """
     return user
-
-# Import deps for Depends
-from fastapi import Depends
-from backend.api.deps import get_current_user
