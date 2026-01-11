@@ -1,6 +1,7 @@
 """Application configuration."""
 import os
 from pydantic_settings import BaseSettings
+from pydantic import ConfigDict
 
 class Settings(BaseSettings):
     # MongoDB
@@ -15,7 +16,6 @@ class Settings(BaseSettings):
     # CORS
     ALLOWED_ORIGINS: list = ['http://localhost:3000', 'http://127.0.0.1:3000']
     
-    class Config:
-        env_file = '.env'
+    model_config = ConfigDict(env_file='.env', extra='ignore')
 
 settings = Settings()
